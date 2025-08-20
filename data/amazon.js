@@ -1,3 +1,5 @@
+import { addToCart, cartQuantity } from "./cart.js";
+
 let productsHTML = '';
 
 products.forEach((product) =>{
@@ -56,19 +58,9 @@ document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
 document.querySelectorAll('.js-add-to-cart-button').forEach((button) => {
     button.addEventListener('click', () => {
-        const productId = button.dataset.productId
-        
-        const existingItem = cart.find(item => item.productId === productId);
 
-      if (existingItem) {
-        existingItem.quantity += 1;
-      }
-      else{
-          cart.push({
-            productId: productId,
-            quantity: 1
-        })
-        }
-        console.log(cart)
-        })
-      })
+      const productId = button.dataset.productId
+      addToCart(productId);
+      cartQuantity();  
+    })
+  })
